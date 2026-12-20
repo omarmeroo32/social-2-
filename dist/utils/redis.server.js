@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SessionidKey = exports.blockKey = exports.blockCountKey = exports.attpmt = exports.resendKey = exports.confirmEmailOtp = exports.prifex = void 0;
+const idString = (id) => id.toString();
+const PREFIX = "social";
+const prifex = (id) => `${PREFIX}:${idString(id)}:`;
+exports.prifex = prifex;
+const confirmEmailOtp = (id) => `${(0, exports.prifex)(id)}email-otp`;
+exports.confirmEmailOtp = confirmEmailOtp;
+const resendKey = (id) => `${(0, exports.prifex)(id)}resend`;
+exports.resendKey = resendKey;
+const attpmt = (id) => `${(0, exports.prifex)(id)}attempts`;
+exports.attpmt = attpmt;
+const blockCountKey = (id) => `${(0, exports.prifex)(id)}block-count`;
+exports.blockCountKey = blockCountKey;
+const blockKey = (id) => `${(0, exports.prifex)(id)}blocked`;
+exports.blockKey = blockKey;
+const SessionidKey = (id, jti) => `${(0, exports.prifex)(id)}session:${jti}`;
+exports.SessionidKey = SessionidKey;
+//# sourceMappingURL=redis.server.js.map
